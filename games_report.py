@@ -67,7 +67,6 @@ def write(rows: list[dict], path:str) -> None:
         for row in rows:
             writer.writerow(row) 
 
-
 def main():
     parsed = parse()
     transformed = transform(parsed)
