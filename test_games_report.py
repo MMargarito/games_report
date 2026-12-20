@@ -24,6 +24,10 @@ def test_write(tmp_path):
     with open(p, newline="") as f_read:
         reader = csv.DictReader(f_read)
         assert reader.fieldnames == ["date", "opponent", "result", "margin"]
+        assert next(reader) == {'date': '2026-12-03', 'opponent': 'Heat', 'result': 'L', 'margin': '-6'}
+        assert next(reader) == {'date': '2026-12-01', 'opponent': 'Celtics', 'result': 'W', 'margin': '5'}
+        
+        
         
 
     
