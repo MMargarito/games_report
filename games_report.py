@@ -1,5 +1,6 @@
 
 import csv
+import sys
 from pathlib import Path
 
 path = str(Path.cwd()) + "/games_report.csv"
@@ -21,13 +22,18 @@ def parse():
         with open("games.txt", mode="r") as games:
             
             for line in games:
+                if "#" in line:
+                    continue
+                elif line == None:
+                    continue
+                else:
 
-                try:
-                    games_list.append(parse_line(line))
+                    try:
+                        games_list.append(parse_line(line))
 
-                except ValueError:
-                    print("value cannot be converted")
-                continue
+                    except ValueError as e:
+                        print(f"{e}", file=sys.stderr)
+                    continue
 
     except FileNotFoundError:
         print("File not Found")
@@ -60,7 +66,6 @@ def write(rows: list[dict], path:str) -> None:
         writer.writeheader()
         for row in rows:
             writer.writerow(row) 
-
 
 
 def main():
