@@ -43,7 +43,7 @@ def transform(games: list[dict]) -> list[dict]:
             result = "Tie"
 
         new_list.append({'date': game["date"], "opponent":game["opponent"], "result": result, "margin": margin})
-        sorted_list = sorted(new_list, key=lambda x: x["date"])
+        sorted_list = sorted(new_list, key=lambda x: x["date"], reverse=True)
     
     return sorted_list
 

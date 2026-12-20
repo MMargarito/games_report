@@ -2,8 +2,8 @@ import pytest
 from games_report import parse_line, transform
 
 def test_transform():
-    games =  [{'date': '2026-12-03', 'opponent': 'Heat', 'knicks': 95, 'opp': 101}, {'date': '2026-12-01', 'opponent': 'Celtics', 'knicks': 104, 'opp': 99}]
-    assert transform(games) == [{'date': '2026-12-01', 'opponent': 'Celtics', 'result': 'W', 'margin': 5}, {'date': '2026-12-03', 'opponent': 'Heat', 'result': 'L', 'margin': -6}]
+    games =  [{'date': '2026-12-01', 'opponent': 'Celtics', 'knicks': 104, 'opp': 99}, {'date': '2026-12-03', 'opponent': 'Heat', 'knicks': 95, 'opp': 101}]
+    assert transform(games) == [{'date': '2026-12-03', 'opponent': 'Heat', 'result': 'L', 'margin': -6}, {'date': '2026-12-01', 'opponent': 'Celtics', 'result': 'W', 'margin': 5}]
     
 
 def test_parse_line_good():
