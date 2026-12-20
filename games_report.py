@@ -1,4 +1,8 @@
 
+import csv
+from pathlib import Path
+
+path = str(Path.cwd()) + "/games_report.csv"
 
 def parse_line(line: str) -> dict:
     date, opponent, knicks, opp = line.strip().split(",")
@@ -43,19 +47,26 @@ def transform(games: list[dict]) -> list[dict]:
             result = "Tie"
 
         new_list.append({'date': game["date"], "opponent":game["opponent"], "result": result, "margin": margin})
-        sorted_list = sorted(new_list, key=lambda x: x["date"], reverse=True)
+    sorted_list = sorted(new_list, key=lambda x: x["date"], reverse=True)
     
     return sorted_list
 
-def write():
-    pass
+def write(rows: list[dict], path:str) -> None:
 
+    with open(path, mode="w", newline="") as games_csv:
+        fieldnames = ["date", "opponent", "result", "margin"]
+        writer = csv.DictWriter(games_csv, fieldnames=fieldnames)
 
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(row) 
 
 
 
 def main():
-    print(transform(parse()))
+    parsed = parse()
+    transformed = transform(parsed)
+    write(transformed, path)
 
 
 if __name__ == "__main__":
