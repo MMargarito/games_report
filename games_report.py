@@ -30,8 +30,22 @@ def parse():
 
     return games_list
 
-def transform():
-    pass
+def transform(games: list[dict]) -> list[dict]:
+    new_list = []
+    
+    for game in games:
+        margin = game['knicks'] - game['opp']
+        if margin > 0 :
+            result = "W"
+        elif margin < 0 :
+            result = "L"
+        else:
+            result = "Tie"
+
+        new_list.append({'date': game["date"], "opponent":game["opponent"], "result": result, "margin": margin})
+        sorted_list = sorted(new_list, key=lambda x: x["date"])
+    
+    return sorted_list
 
 def write():
     pass
@@ -41,8 +55,7 @@ def write():
 
 
 def main():
-    print(parse_line("2026-12-01,Celtics,104,99"))
-    print(parse())
+    print(transform(parse()))
 
 
 if __name__ == "__main__":
