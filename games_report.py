@@ -24,7 +24,7 @@ def parse():
             for line in games:
                 if "#" in line:
                     continue
-                elif line == "":
+                elif line.strip() == "":
                     continue
                 else:
 
